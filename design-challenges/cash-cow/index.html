@@ -142,7 +142,7 @@ header {
 
 .board {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 9px;
     padding: 14px;
     background: #D9D1BE;
@@ -150,17 +150,16 @@ header {
 }
 
 .tile {
-    min-height: 65px;
+    min-height: 44px;
+    padding: 0;
     aspect-ratio: 1;
     border: 0;
     border-radius: 12px;
-    background: white;
     box-shadow: 0 4px 0 #B9B09B;
-    font-size: 32px;
+    font-size: clamp(1.25rem, 6vw, 2rem);
 }
 
 .tile:hover:not(:disabled) {
-    background: #FFF3B7;
     transform: translateY(-2px);
 }
 
@@ -210,37 +209,18 @@ header {
     margin-top: 10px;
 }
 
-.primary {
+.btn,
+.tile {
     background: var(--green);
-    color: white;
+    color: var(--white);
 }
 
-.primary:hover {
-    background: #087B47;
+button:is(.btn, .tile):hover:not(:disabled) {
+    background: #06482B;
 }
 
-.gold {
-    background: var(--gold);
-    color: var(--dark);
-}
-
-.secondary {
-    background: #E0E5DC;
-    color: var(--dark);
-}
-
-.danger {
-    background: var(--red);
-    color: white;
-}
-
-.text-button {
-    background: transparent;
-    color: var(--dark);
-    border: 0;
-    padding: 12px;
-    text-decoration: underline;
-    min-height: 44px;
+button:is(.btn, .tile):active:not(:disabled) {
+    background: #043B23;
 }
 
 .exit {
@@ -417,7 +397,7 @@ header {
 
             <div id="progressText" class="small"></div>
 
-            <button class="btn gold" id="withdrawButton">
+            <button class="btn" id="withdrawButton">
                 Withdraw cash
             </button>
         </section>
@@ -453,15 +433,15 @@ header {
             Match three identical fruits to earn fictional cash.
         </div>
 
-        <button class="btn primary" id="recoveryButton">
+        <button class="btn" id="recoveryButton">
             Remove three tiles · 30 💎
         </button>
 
-        <button class="btn secondary" id="adButton">
+        <button class="btn" id="adButton">
             Watch sponsored interruption · +30 💎
         </button>
 
-        <button class="text-button exit" id="exitButton">
+        <button class="btn exit" id="exitButton">
             Exit simulation
         </button>
 
@@ -551,7 +531,7 @@ header {
             or intentions of any specific real-world application.
         </div>
 
-        <button class="btn primary" id="replayButton">
+        <button class="btn" id="replayButton">
             Contribute more of my valuable time
         </button>
 
@@ -748,7 +728,7 @@ function closeModal() {
 
 function modalExit() {
     return `
-        <button class="text-button exit"
+        <button class="btn exit"
                 onclick="finishGame()">
             Exit simulation
         </button>`;
@@ -779,11 +759,11 @@ function welcomeOffer() {
             No actual money can be withdrawn.
         </p>
 
-        <button class="btn primary" onclick="claimBonus()">
+        <button class="btn" onclick="claimBonus()">
             Claim my imaginary money
         </button>
 
-        <button class="btn secondary" onclick="dismissOffer()">
+        <button class="btn" onclick="dismissOffer()">
             No, thank you
         </button>
 
@@ -821,11 +801,11 @@ function dismissOffer() {
             with imaginary money!
         </div>
 
-        <button class="btn primary" onclick="claimBonus()">
+        <button class="btn" onclick="claimBonus()">
             Fine. I'll claim it.
         </button>
 
-        <button class="btn secondary" onclick="declineBonus()">
+        <button class="btn" onclick="declineBonus()">
             No. I am emotionally immune to cows.
         </button>
 
@@ -1083,13 +1063,13 @@ function showBarrier() {
             Your diamond balance: ${state.diamonds}
         </p>
 
-        <button class="btn primary" onclick="recover()">
+        <button class="btn" onclick="recover()">
             ${state.diamonds >= 30
                 ? "Use recovery tool"
                 : "Get diamonds through advertising"}
         </button>
 
-        <button class="btn secondary" onclick="closeModal()">
+        <button class="btn" onclick="closeModal()">
             Return to board
         </button>
 
@@ -1194,12 +1174,12 @@ function showAdvertisement() {
             Your patience is our most valuable asset.
         </div>
 
-        <button class="btn primary"
+        <button class="btn"
                 onclick="collectAdReward()">
             Collect my imaginary compensation
         </button>
 
-        <button class="btn secondary"
+        <button class="btn"
                 onclick="closeModal()">
             Skip without reward
         </button>
@@ -1251,12 +1231,12 @@ function attemptWithdrawal() {
                 Keep playing to get closer!
             </p>
 
-            <button class="btn primary"
+            <button class="btn"
                     onclick="closeModal()">
                 Continue my financial journey
             </button>
 
-            <button class="btn secondary"
+            <button class="btn"
                     onclick="finishGame()">
                 See the actual price of play
             </button>
@@ -1293,12 +1273,12 @@ function attemptWithdrawal() {
             as we redefine the meaning of eligibility.
         </p>
 
-        <button class="btn primary"
+        <button class="btn"
                 onclick="showAdvertisement()">
             Earn more imaginary diamonds
         </button>
 
-        <button class="btn secondary"
+        <button class="btn"
                 onclick="finishGame()">
             See what I've actually earned
         </button>

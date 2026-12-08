@@ -57,25 +57,33 @@
             display: inline-block
         }
 
+        button:not(:disabled):hover,
+        .button:hover {
+            background: #06482b
+        }
+
+        button:not(:disabled):active,
+        .button:active {
+            background: #043b23
+        }
+
         button:focus-visible,
         a:focus-visible {
             outline: 3px solid #eac78c;
             outline-offset: 4px
         }
 
+        :is(dialog, .game, .card) :focus-visible {
+            outline-color: #17382e
+        }
+
+        .wallet :focus-visible {
+            outline-color: #eac78c
+        }
+
         button:disabled {
-            opacity: .5;
+            background: #4b5550;
             cursor: not-allowed
-        }
-
-        .gold {
-            background: #ffd34e;
-            color: #122723
-        }
-
-        .secondary {
-            background: #e8dfc9;
-            color: #122723
         }
 
         .eyebrow {
@@ -183,16 +191,14 @@
 
         .board {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
             margin: 16px 0
         }
 
         .tile {
-            background: white;
-            color: #122723;
-            font-size: 28px;
-            padding: 8px;
+            font-size: clamp(1.25rem, 6vw, 1.75rem);
+            padding: 0;
             aspect-ratio: 1
         }
 
@@ -210,6 +216,18 @@
             width: 100%
         }
 
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px
+        }
+
+        .feature button,
+        .wallet button {
+            border-color: #eac78c
+        }
+
         footer {
             border-top: 1px solid #bc9257;
             margin-top: 40px;
@@ -225,48 +243,6 @@
                 grid-template-columns: 1fr
             }
         }
-       /* Consistent, accessible button styling */
-button,
-.btn,
-a.btn,
-a.btn:link,
-a.btn:visited,
-a.btn:hover,
-a.btn:active {
-    background: #075D36 !important;
-    color: #FFFFFF !important;
-    border: 1px solid #bc9257;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-/* Hover state */
-button:hover,
-.btn:hover {
-    background: #06482B !important;
-    color: #FFFFFF !important;
-}
-
-/* Keyboard focus */
-button:focus-visible,
-.btn:focus-visible {
-    outline: 3px solid #bc9257;
-    outline-offset: 4px;
-}
-
-/* Pressed state */
-button:active,
-.btn:active {
-    background: #043B23 !important;
-}
-
-/* Disabled state */
-button:disabled,
-.btn[aria-disabled="true"] {
-    background: #4B5550 !important;
-    color: #FFFFFF !important;
-    cursor: not-allowed;
-}
     </style>
 </head>
 
@@ -286,37 +262,43 @@ button:disabled,
             <section class="feature">
                 <div class="cow" id="heroCow"></div>
                 <h2>Cash Cow™</h2>
-                <p>Your time. Our money.</p><button class="gold" id="revisit">Revisit the experience</button>
+                <p>Your time. Our money.</p><button id="revisit">Revisit the experience</button>
                 <p>Educational satire. No real money, advertising, or tracking.</p>
             </section>
-            <h2>Behind the experience</h2>
+            <h2 id="chaptersHeading" tabindex="-1">Behind the experience</h2>
             <p id="lockStatus" role="status"></p>
-            <div class="grid" id="chapters"></div><button class="secondary" id="reset">Reset entire experience</button>
+            <div class="grid" id="chapters"></div>
+            <div class="actions"><button id="reset">Reset entire experience</button></div>
         </section>
         <section class="game" id="game" hidden>
-            <h2>Cash Cow™</h2>
+            <h2 tabindex="-1">Cash Cow™</h2>
             <p>All rewards are fictional.</p>
             <div class="wallet">Displayed cash balance<div class="balance" id="cash"></div>
-                <div id="progress"></div><button class="gold" id="withdraw">Withdraw cash</button>
+                <div id="progress"></div><button id="withdraw">Withdraw cash</button>
             </div>
             <p>💎 <span id="diamonds"></span> diamonds · <span id="timer"></span></p>
             <div class="board" id="board"></div>
             <div class="tray" id="tray"></div>
-            <p id="status" role="status"></p><button id="recover">Recovery tool · 30 diamonds</button><button
-                class="secondary" id="ad">Sponsored interruption · +30 diamonds</button><button class="secondary"
-                id="exit">Exit simulation</button>
+            <p id="status" role="status"></p>
+            <button id="recover">Recovery tool · 30 diamonds</button>
+            <button id="ad">Sponsored interruption · +30 diamonds</button>
+            <button id="exit">Exit simulation</button>
         </section>
         <section class="card" id="reveal" hidden>
-            <h2>Congratulations! You've successfully monetized yourself.</h2>
+            <h2 tabindex="-1">Congratulations! You've successfully monetized yourself.</h2>
             <div id="ledger"></div>
             <h2>Actual compensation: $0.00</h2>
             <p>You were never the customer. You were the resource.</p>
             <p>Your time, attention, and mental energy have value. This fictional simulation does not establish the
                 actual payout behavior or intentions of any real application.</p>
-            <h2>You played the game. Now let's examine the machinery.</h2><a class="button"
-                href="https://www.figma.com/board/62fSiPm0rfq6GW4f3Hydhz?node-id=3-2">Continue to Chapter I: The
-                Machinery →</a> <button class="secondary" id="back">Return to Design Challenges</button> <button
-                id="replay">Replay Cash Cow</button>
+            <p>The recovery tool makes a sponsored interruption a way to keep playing. When the cash target
+                is nearly within reach, the game adds an eligibility requirement that sends players back to the ads.</p>
+            <h2>You played the game. Now let's examine the machinery.</h2>
+            <div class="actions">
+                <a class="button" href="https://www.figma.com/board/62fSiPm0rfq6GW4f3Hydhz?node-id=3-2">Continue to Chapter I: The Machinery →</a>
+                <button id="back">Return to Design Challenges</button>
+                <button id="replay">Replay Cash Cow</button>
+            </div>
         </section>
     </main>
     <footer>Built with curiosity. Revised with evidence. Maintained with dinner.<br>© Karina Taylor 2026</footer>
